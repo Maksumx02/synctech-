@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Default: Biru Accurate */
+  --brand-50: 238 246 255;
+  --brand-100: 217 234 255;
+  --brand-500: 29 111 232;
+  --brand-600: 21 88 196;
+  --brand-700: 18 70 158;
+  --brand-900: 15 44 97;
+}
+
+:root[data-theme="emerald"] {
+  --brand-50: 236 253 245;
+  --brand-100: 209 250 229;
+  --brand-500: 16 185 129;
+  --brand-600: 5 150 105;
+  --brand-700: 4 120 87;
+  --brand-900: 6 78 59;
+}
+
+:root[data-theme="indigo"] {
+  --brand-50: 238 242 255;
+  --brand-100: 224 231 255;
+  --brand-500: 99 102 241;
+  --brand-600: 79 70 229;
+  --brand-700: 67 56 202;
+  --brand-900: 49 46 129;
+}
+
+:root[data-theme="slate"] {
+  --brand-50: 248 250 252;
+  --brand-100: 241 245 249;
+  --brand-500: 100 116 139;
+  --brand-600: 71 85 105;
+  --brand-700: 51 65 85;
+  --brand-900: 15 23 42;
+}
+
+:root[data-font="large"] {
+  font-size: 17px;
+}
+
+.ui-compact table th,
+.ui-compact table td {
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
+}
+
+@layer base {
+  body {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}

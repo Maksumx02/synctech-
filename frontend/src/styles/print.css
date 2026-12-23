@@ -1,0 +1,79 @@
+/* Layout cetak khusus Thermal 80mm, Kertas A5/A4 & Label 30x20/40x30mm */
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .print-target,
+  .print-target * {
+    visibility: visible !important;
+  }
+
+  .print-target {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-thermal-80mm {
+    width: 78mm !important;
+    padding: 3mm !important;
+    font-family: "Courier New", Courier, monospace !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  .print-paper-a5 {
+    width: 148mm !important;
+    padding: 8mm !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  .print-paper-a4 {
+    width: 210mm !important;
+    padding: 12mm !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+
+  .print-label-40x30 {
+    width: 40mm !important;
+    height: 30mm !important;
+    padding: 1.5mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    font-size: 8px !important;
+    overflow: hidden !important;
+    page-break-after: always;
+  }
+
+  .print-label-30x20 {
+    width: 30mm !important;
+    height: 20mm !important;
+    padding: 1mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    font-size: 7px !important;
+    overflow: hidden !important;
+    page-break-after: always;
+  }
+}

@@ -1,0 +1,18 @@
+[Unit]
+Description=SynchTech Solution Accounting API (Node 2: Mini Gateway Standby)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=synchtech
+WorkingDirectory=/opt/synchtech/backend
+EnvironmentFile=/opt/synchtech/backend/.env
+Environment=NODE_ORIGIN=GW
+Environment=NODE_PREFIX=GW
+ExecStart=/opt/synchtech/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

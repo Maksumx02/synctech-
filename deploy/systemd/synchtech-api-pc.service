@@ -1,0 +1,18 @@
+[Unit]
+Description=SynchTech Solution Accounting API (Node 1: PC Server Utama)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=synchtech
+WorkingDirectory=/opt/synchtech/backend
+EnvironmentFile=/opt/synchtech/backend/.env
+Environment=NODE_ORIGIN=PC
+Environment=NODE_PREFIX=PC
+ExecStart=/opt/synchtech/backend/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

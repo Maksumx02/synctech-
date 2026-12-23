@@ -1,0 +1,16 @@
+[Unit]
+Description=SynchTech Hybrid 2-Way Sync Worker (15s Interval)
+After=network-online.target synchtech-api-gw.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=synchtech
+WorkingDirectory=/opt/synchtech/backend
+EnvironmentFile=/opt/synchtech/backend/.env
+ExecStart=/opt/synchtech/backend/.venv/bin/python sync_worker.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

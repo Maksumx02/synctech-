@@ -1,0 +1,22 @@
+# /etc/caddy/Caddyfile (Berjalan 24 Jam di Mini Gateway)
+http://:80, http://synchtech.local {
+    encode gzip zstd
+
+    # Routing API & WebSocket dengan Auto-Failover ke Gateway jika PC Utama mati
+    handle /api/* {
+        reverse_proxy 192.168.1.10:8000 127.0.0.1:8000 {
+            lb_policy first
+            health_uri /api/health
+            health_interval 5s
+            health_timeout 2s
+            fail_duration 10s
+        }
+    }
+
+    # Melayani Frontend React SPA + Fallback semua route (/admin/*, /teknisi/*, /track/*)
+    handle {
+        root * /var/www/synchtech-frontend/dist
+        try_files {path} /index.html
+        file_server
+    }
+}

@@ -1,0 +1,132 @@
+{
+  "executed_at": "2026-12-23T09:16:21.753082+00:00",
+  "database_isolated": true,
+  "total_tests": 11,
+  "passed": 11,
+  "failed": 0,
+  "all_passed": true,
+  "total_duration_ms": 551.44,
+  "cases": [
+    {
+      "code": "ST-01",
+      "module": "Master & Unit",
+      "title": "Parameter Terkunci, Penamaan Otomatis & Unit Persisten",
+      "formula": "[Kategori] + [Merk] + [Seri] + [Param 1] + [Param 2]",
+      "expected": "Keyboard Asus X441 Tanam +Backlit (Sudah Pasang) & unit DEV-...",
+      "actual": "Keyboard Asus X441 Tanam +Backlit (Sudah Pasang) | DEV-PC-0CD51B",
+      "details": "Nama baku & stiker unit persisten DEV-... terbentuk otomatis.",
+      "passed": true,
+      "duration_ms": 7.86
+    },
+    {
+      "code": "ST-02",
+      "module": "Pembelian Multi-Item",
+      "title": "Pembelian 2 Barang + Alokasi Ongkir Proporsional ke HPP",
+      "formula": "Ongkir_i = Ongkir × (Subtotal_i / Subtotal_Total); HPP_i = (Subtotal_i + Ongkir_i) / Qty_i",
+      "expected": "Ongkir 10rb/20rb, HPP 110rb/220rb, Total Rp 330.000",
+      "actual": "Ongkir Rp 10.000/Rp 20.000, HPP Rp 110.000/Rp 220.000, Total Rp 330.000",
+      "details": "Faktur beli multi-item mengalokasikan ongkir proporsional tepat ke HPP masing-masing barang.",
+      "passed": true,
+      "duration_ms": 18.27
+    },
+    {
+      "code": "ST-03",
+      "module": "Operasional",
+      "title": "Pembelian Consumables Langsung ke Beban (Non-Inventory)",
+      "formula": "Debit Beban Operasional (6-101) / Kredit Kas (1-101), ΔStok = 0",
+      "expected": "Total Rp 50.000 masuk Beban 6-101, stok tetap 0",
+      "actual": "Total Rp 50.000, stok 0",
+      "details": "Consumables langsung dibukukan ke beban operasional tanpa menambah persediaan dagang.",
+      "passed": true,
+      "duration_ms": 5.05
+    },
+    {
+      "code": "ST-04",
+      "module": "Servis & SOP",
+      "title": "Self-Assign, SOP Gatekeeper, Auto-PO/QR & Running Test",
+      "formula": "MASUK → DIKERJAKAN → DIAGNOSA → MENUNGGU_PART → PERBAIKAN → RUNNING_TEST → SELESAI",
+      "expected": "SOP blokir diagnosa kosong, Auto-PO & QR terbit, status SELESAI",
+      "actual": "SOP=True, PC-PO-20261223-A97B7A, PART-PC-DCADDDA0, Status=SELESAI",
+      "details": "Seluruh transisi bursa tiket hingga Running Test & Selesai berjalan sesuai SOP.",
+      "passed": true,
+      "duration_ms": 14.84
+    },
+    {
+      "code": "ST-05",
+      "module": "Penjualan Multi-Item",
+      "title": "Jasa + Part + Aksesoris, Diskon, Auto-Potong DP & Split Payment",
+      "formula": "Grand = Jasa + Part + Ekstra - Diskon; Sisa = Grand - DP = Tunai + QRIS",
+      "expected": "Total Rp 525.000, Potong DP Rp 100.000, Sisa Rp 425.000, HPP Rp 150.000 (3 baris)",
+      "actual": "Total Rp 525.000, DP Rp 100.000, Sisa Rp 425.000, HPP Rp 150.000 (3 baris)",
+      "details": "Multi-item penjualan (jasa + sparepart unit + aksesoris) memotong DP otomatis & split payment presisi.",
+      "passed": true,
+      "duration_ms": 37.45
+    },
+    {
+      "code": "ST-06",
+      "module": "Indent Part",
+      "title": "Unit Tidak Ditinggal + DP Wajib → Transisi Unit Tiba",
+      "formula": "Indent: status=MENUNGGU_PART; Unit Tiba: status=MASUK (bursa teknisi)",
+      "expected": "MENUNGGU_PART (luar bursa) → Unit Tiba → MASUK (bursa)",
+      "actual": "MENUNGGU_PART (pool=False) → MASUK (pool=True)",
+      "details": "Unit indent tidak membebani antrean teknisi sampai unit benar-benar tiba di toko.",
+      "passed": true,
+      "duration_ms": 10.34
+    },
+    {
+      "code": "ST-07",
+      "module": "Batal & DP",
+      "title": "Batal Servis, Auto-Unreserve Part & Refund/Biaya Cek DP",
+      "formula": "Refund + Biaya Cek == Saldo DP; ΔReserved = -Qty",
+      "expected": "1 part unreserve, stok SSD 1 available, Refund 70rb + Cek 30rb",
+      "actual": "Unreserve=1, Stok=1, Refund=Rp 70.000, Cek=Rp 30.000",
+      "details": "Pembatalan tiket mengembalikan stok reserved ke gudang & menyelesaikan saldo DP.",
+      "passed": true,
+      "duration_ms": 14.13
+    },
+    {
+      "code": "ST-08",
+      "module": "AR, Retur & RMA",
+      "title": "Piutang Korporat, Void/Retur Faktur & Klaim Garansi RMA",
+      "formula": "RMA aktif: Jasa = Rp 0; Void: Jurnal Pembalik + ΔStok = +Qty",
+      "expected": "Piutang 200rb, RMA Jasa Rp 0, Void pulihkan stok mouse & jurnal pembalik",
+      "actual": "AR=Rp 200.000, RMA=Rp 0, Stok=1/1",
+      "details": "Piutang korporat, garansi RMA aktif, dan retur/void berjalan presisi.",
+      "passed": true,
+      "duration_ms": 20.81
+    },
+    {
+      "code": "ST-09",
+      "module": "Akun & Payroll",
+      "title": "Penggajian (6-201..6-203) & Transfer Antar Akun Kas/Bank",
+      "formula": "Debit 6-201/6-202/6-203 / Kredit Kas-Bank; Transfer Debit Tujuan / Kredit Sumber",
+      "expected": "Total Payroll Rp 3.900.000 (6-201..6-203) & Transfer Rp 500.000",
+      "actual": "Payroll Rp 3.900.000, Jurnal Transfer PC-JRN-20261223-363E6C",
+      "details": "Beban gaji, honor, uang makan, dan pindah buku kas-bank tercatat seimbang.",
+      "passed": true,
+      "duration_ms": 8.28
+    },
+    {
+      "code": "ST-10",
+      "module": "Akuntansi Inti",
+      "title": "Integritas Double-Entry, Neraca Seimbang & Laba Bersih",
+      "formula": "Aset = Liabilitas + Ekuitas + Laba; Laba = Pendapatan - HPP - Beban",
+      "expected": "0 jurnal timpang, Neraca Seimbang, Laba = Rev - HPP - Beban",
+      "actual": "15 jurnal (timpang=0), Balanced=True, Net=Rp -3.345.000",
+      "details": "Aset Rp -3.045.000 == Liabilitas Rp 300.000 + Ekuitas Rp 0 + Laba Rp -3.345.000.",
+      "passed": true,
+      "duration_ms": 6.95
+    },
+    {
+      "code": "ST-11",
+      "module": "Keamanan & AI",
+      "title": "Isolasi RBAC, Portal Publik Tersanitasi & Filter PII Cloud AI",
+      "formula": "No HPP/Nama/HP/Nominal keluar ke Teknisi, Publik, atau Gemini API",
+      "expected": "RBAC terkunci, PII tersanitasi, Portal publik tanpa HPP/teknisi & DP tampil",
+      "actual": "RBAC=True, PII=True, Public=True (DP=Rp 100.000)",
+      "details": "Perlindungan privasi pelanggan, pembatasan hak akses HPP/Laba-Rugi & sanitasi Gemini AI aktif.",
+      "passed": true,
+      "duration_ms": 4.39
+    }
+  ]
+}

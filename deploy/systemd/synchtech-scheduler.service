@@ -1,0 +1,16 @@
+[Unit]
+Description=SynchTech WIB Scheduler (Reminders H-3, Daily Closing 21:00, Backup 3-2-1)
+After=network-online.target synchtech-api-gw.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=synchtech
+WorkingDirectory=/opt/synchtech/backend
+EnvironmentFile=/opt/synchtech/backend/.env
+ExecStart=/opt/synchtech/backend/.venv/bin/python scheduler_worker.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
